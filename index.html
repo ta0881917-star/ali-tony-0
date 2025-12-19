@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية التربية بنين بأسيوط</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>كلية التربية بنين بأسيوط</h2>
+        <button class="expert-btn" onclick="openLogin()">سجل كاقائد</button>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="page active">
+        <h3>اختر الفرقة</h3>
+        <div class="grid">
+            <div class="card blue" onclick="openContent('الفرقة الأولى')">الفرقة الأولى</div>
+            <div class="card green" onclick="openContent('الفرقة الثانية')">الفرقة الثانية</div>
+            <div class="card orange" onclick="openContent('الفرقة الثالثة')">الفرقة الثالثة</div>
+            <div class="card purple" onclick="openContent('الفرقة الرابعة')">الفرقة الرابعة</div>
+        </div>
+    </section>
+
+    <!-- صفحة المحتوى -->
+    <section id="content" class="page">
+        <h3 id="contentTitle"></h3>
+        <div id="contentList"></div>
+        <button class="back" onclick="goHome()">رجوع</button>
+    </section>
+
+    <!-- عارض PDF / فيديو -->
+    <section id="viewer" class="page">
+        <button class="back" onclick="closeViewer()">✖ إغلاق</button>
+        <iframe id="viewerFrame"></iframe>
+    </section>
+
+    <!-- تسجيل دخول الخبير -->
+    <section id="login" class="page">
+        <h3>تسجيل دخول كاقائد</h3>
+        <input id="user" placeholder="اسم المستخدم">
+        <input id="pass" type="password" placeholder="كلمة السر">
+        <button onclick="login()">سجل كاقائد</button>
+        <p id="error"></p>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <section id="admin" class="page">
+        <h3> لوحة تحكم القائد</h3>
+
+        <select id="year">
+    <option value="">اختر الفرقة</option>
+    <option>الفرقة الأولى</option>
+    <option>الفرقة الثانية</option>
+    <option>الفرقة الثالثة</option>
+    <option>الفرقة الرابعة</option>
+  </select>
+
+        <input id="title" placeholder="عنوان المحتوى">
+        <input id="pdf" placeholder="رابط PDF (اختياري)">
+        <input id="video" placeholder="رابط فيديو يوتيوب (اختياري)">
+
+        <button onclick="addContent()">إضافة المحتوى</button>
+        <button class="logout" onclick="goHome()">خروج</button>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
